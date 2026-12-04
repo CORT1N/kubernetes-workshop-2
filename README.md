@@ -216,3 +216,22 @@ L'IP correspond évidemment au service *kube-dns*.
 
 - La première chose à vérifier sont les endpoints du Service, si c'est vide, c'est qu'il y a un soucis de sélection et rien à exposer.
 
+## 5.5
+
+![](assets/5.5-1.png)
+
+### Questions
+
+- (Oui ça fonctionnera depuis tous les noeuds), c'est grâce à *kube-proxy* qui installe les mêmes règles NodePort sur tous les noeuds.
+- C'est déconseillé en production car
+  -   Les ports sont non standard (plage 30000–32767) et il en faut un par Service.
+  -   Les clients doivent connaître les IP des nœuds, qui peuvent changer.
+  -   Le port est ouvert sur tous les nœuds, ce qui augmente la surface d'attaque.
+  -   Il n'y a ni TLS, ni routage HTTP par nom d'hôte ou par chemin.
+  -   Le SNAT fait perdre l'IP source du client.
+
+## 5.6
+
+![](assets/5.6-1.png)
+
+![](assets/5.6-2.png)
