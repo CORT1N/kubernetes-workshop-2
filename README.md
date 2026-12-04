@@ -34,3 +34,16 @@ Pour en faire le namespace par défaut utilisé : `kubectl config set-context --
 - Cette information est stockée dans le fichier *config*, qui peut se trouver à 3 emplacements différents surveillés par kubectl dans l'ordre expliqué par cet output du `--help` :
 ![](assets/0.2-2.png)
 Généralement et nativement, les outils qui génèrent les confis les places dans le 3ème.
+
+# Partie 1
+
+## 1.1
+
+Pour générer le manifest d'un Pod *nginx* sans écrire de YAML, je le lance via `kubectl run web --image=nginx:1.27` et le récupère en local via `kubectl get pod web -o yaml > 01-pod-web.yml`.
+
+![](assets/1.1-1.png)
+
+On suit le même principe pour le déploiement *web-deploy* :
+
+![](assets/1.1-2.png)
+
