@@ -196,3 +196,23 @@ L'IP correspond évidemment au service *kube-dns*.
 
 ## 5.3
 
+1. ![](assets/5.3-1.png)
+2. ![](assets/5.3-2.png)
+3. ![](assets/5.3-3.png)
+
+### Questions
+
+- Le ping ne fonctionne pas car la ClusterIP est virtuelle donc aucune interface ne la porte réellement, donc aucune ne peut y répondre.
+- iptables répartir le trafic en évaluant ses règles en cascade. Si on passe à 2 replicas, la chaîne sera réécrite par *kube-proxy*, logiquement il ne restera que 2 règles, une à 0,5 et une autre sans condition.
+- C'est du DNAT.
+
+## 5.4
+
+![](assets/5.4-1.png)
+![](assets/5.4-2.png)
+![](assets/5.4-3.png)
+
+### Questions
+
+- La première chose à vérifier sont les endpoints du Service, si c'est vide, c'est qu'il y a un soucis de sélection et rien à exposer.
+
