@@ -294,3 +294,14 @@ C'est l'API de dev qui répond en premier.
 - La capacité réellement attribuée est de 1Gi car la liaison PV/PVC est exclusive, donc le PVC obtient le PV entier. Les 500Mi restants ne sont pas utilisables par un autre.
 - Oui, la donnée a survécu mais seulement car le PV/PVC sert à la persister, cependant c'est seulement car le nouveau Pod a été redéployé sur le même noeud car c'est un PV hostPath.
 - Pour les raisons évoquées précédemment, il vaut mieux utiliser des plugins de stockage partagé, hyperconvergence ou autre car le PV hostPath ne garantit pas que la donnée sera présente dans le prochain Pod.
+
+# Partie 8
+
+## 8.1
+
+![](image.png)
+
+### Questions
+
+- Le Pod que j'ai appelé *ghost* reste en Pending. Le Scheduler n'interviendra pas car *nodeName* est renseigné donc il considère que le Pod est déjà assigné.
+- Il court-circuite le Scheduler et empêche tous les fonctionnements automatiques associés donc c'est déconseillé.
