@@ -1,5 +1,9 @@
 # kubernetes-workshop-2
 
+BONNAIRE Lucas
+
+[Lien vers le Git](https://github.com/CORT1N/kubernetes-workshop-2.git)
+
 # Partie 0
 
 ## 0.1
