@@ -235,3 +235,34 @@ L'IP correspond évidemment au service *kube-dns*.
 ![](assets/5.6-1.png)
 
 ![](assets/5.6-2.png)
+
+# Partie 6
+
+## 6.1
+
+![](assets/6.1.png)
+
+### Questions
+
+- On peut déployer deux objets du même noms car ces noms sont scopés au namespace.
+- `metadata.namespace` dans le manifest aurait empêché ces déploiements.
+
+## 6.2
+
+![](assets/6.2.png)
+
+C'est l'API de dev qui répond en premier.
+
+### Questions
+
+- `<service>.<namespace>.svc.cluster.local`, c'est-à-dire ici *api.prod.svc.cluster.local*. Grâce aux domaines de recherche, les formes courtes api.prod et api.prod.svc fonctionnent aussi. Dans une configuration, le FQDN complet est le choix le plus explicite.
+- Par défaut, les namespaces n'isolent pas les réseaux, ils n'isolent que les noms, les droits et les quotas. Il faut des NetworkPolicy pour isoler le réseau.
+
+## 6.3
+
+![](assets/6.3.png)
+
+### Questions
+
+- Tout dans le namespace a été supprimé en cascade.
+
