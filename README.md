@@ -20,3 +20,17 @@
 - Non, `kubectl get pods -A | grep kubelet` ne renvoie rien et en exécutant `docker exec -it [id-du-container] systemctl status kubelet` on a bien l'état d'un service, ce qui signifie que **kubelet** tourne en service sur chaque noeud.
 
 ![](assets/0.1-2.png)
+
+## 0.2
+
+Pour créer le namespace, le manifest est [ns.yml](ns.yml) et la commande `kubectl apply -f ns.yml`.
+
+Pour en faire le namespace par défaut utilisé : `kubectl config set-context --current --namespace=tp2` et pour le vérifier : `kubectl config view --minify | grep namespace:`.
+
+![](assets/0.2-1.png)
+
+### Questions
+
+- Cette information est stockée dans le fichier *config*, qui peut se trouver à 3 emplacements différents surveillés par kubectl dans l'ordre expliqué par cet output du `--help` :
+![](assets/0.2-2.png)
+Généralement et nativement, les outils qui génèrent les confis les places dans le 3ème.
