@@ -266,3 +266,31 @@ C'est l'API de dev qui répond en premier.
 
 - Tout dans le namespace a été supprimé en cascade.
 
+# Partie 7
+
+## 7.1
+
+![](assets/7.1.png)
+
+### Questions
+
+- Le fichier n'a pas survécu car la durée de vie d'un emptyDir est celle du Pod.
+
+## 7.2
+
+![](assets/7.2.png)
+
+### Questions
+
+- Cela n'est pas fiable car la donnée n'est pas au Pod mais au Node, donc replanifier signifie perdre les données.
+- Cela pose des risques de sécurité car le Pod a accès au filesystem Hôte du noeud, et peut donc compromettre son intégrité.
+
+## 7.3
+
+![](assets/7.3.png)
+
+### Questions
+
+- La capacité réellement attribuée est de 1Gi car la liaison PV/PVC est exclusive, donc le PVC obtient le PV entier. Les 500Mi restants ne sont pas utilisables par un autre.
+- Oui, la donnée a survécu mais seulement car le PV/PVC sert à la persister, cependant c'est seulement car le nouveau Pod a été redéployé sur le même noeud car c'est un PV hostPath.
+- Pour les raisons évoquées précédemment, il vaut mieux utiliser des plugins de stockage partagé, hyperconvergence ou autre car le PV hostPath ne garantit pas que la donnée sera présente dans le prochain Pod.
