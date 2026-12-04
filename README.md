@@ -165,4 +165,34 @@ J'ai changé la commande exécutée par l'initContainer par ça : `command: ["sh
 
 Comme expliqué dans la partie précédente, il a supprimé tous les anciens pods avant de déployer les nouveaux à cause du *Recreate*.
 
+# Partie 5
+
+## 5.1
+
+![](assets/5.1-1.png)
+
+![](assets/5.1-2.png)
+
+![](assets/5.1-3.png)
+
+### Questions
+
+- Oui, le load-balancing est effectif car chaque nouvelle connection TCP est envoyée à un Pod aléatoire. C'est *kube-proxy* qui gère ce mécanisme.
+- L'IP du Service ne change pas car l'api-server n'attribue la ClusterIP qu'une fois à la création du Service.
+
+## 5.2
+
+![](assets/5.2-1.png)
+
+![](assets/5.2-2.png)
+
+L'IP correspond évidemment au service *kube-dns*.
+
+### Questions
+
+- api.tp2.svc.cluster.local
+- Quand un nom contient moins de 5 points (ndots:5), le résolveur essaie de lui ajouter chaque suffixe de la ligne search, dans l'ordre. *api* devient donc d'abord *api.tp2.svc.cluster.local*, ce qui donne une réponse immédiate. Le nom court ne fonctionne que dans le même namespace. Depuis un autre namespace, il faut écrire au minimum api.tp2.
+- La résolution échoue si le service DNS tombe, mais ça peut toujours marcher avec des enregistrements du même type via IP ([docs](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#a-aaaa-records-1)).
+
+## 5.3
 
