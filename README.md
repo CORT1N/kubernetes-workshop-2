@@ -116,3 +116,12 @@ J'ai changé la commande exécutée par l'initContainer par ça : `command: ["sh
 ![](assets/3.1-4.png)
 
 ## 3.2
+
+![](assets/3.2.png)
+
+### Questions
+
+- Premièrement, quand on supprime un pod un nouveau est Scheduled. Ensuite, on peut déduire que le Pod supplémentaire a été intégré aux cibles du Replicaset mais la cible étant 3 replicas, il a donc supprimé celui qui était de trop. Ensuite, en retirant le label cible d'un des Pods, il est sorti du Replicaset, toujours nécessitant 3 replicas donc il a recréé un Pod qu'il considérait manquant.
+- Le Pod dont on a retiré le label n'est plus surveillé par le Replicaset donc il est vivant "seul", s'il est supprimé il ne sera pas remplacé.
+- On ne crée jamais de Replicaset directement car il ne sait faire que N pods en vie, il ne sait pas modifier leur comportement comme le fait un Deployment.
+
