@@ -299,7 +299,7 @@ C'est l'API de dev qui répond en premier.
 
 ## 8.1
 
-![](image.png)
+![](assets/8.1.png)
 
 ### Questions
 
