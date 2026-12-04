@@ -317,3 +317,18 @@ C'est l'API de dev qui répond en premier.
 
 ## 8.3
 
+![](assets/8.3.png)
+
+### Questions
+
+- Une règle obligatoire est un filtre, une règle satisfaite ou non tandis qu'une règle préférentielle est un score pondéré favorisant les noeuds qui satisfont la règle.
+- nodeAffinity a de meilleurs opérateurs (In, NotIn, OU, etc.) tandis que nodeSelector est beaucoup moins souple.
+- Un cas concret pourrait être une base de données nécessitant un type de disque plus rapide que le reste des applications.
+
+# Questions de révision
+
+- Au contraire du Deployment, aucun contrôleur ne surveille un Pod "nu".
+- Le Deployment ajoute la gestion des versions et des déploiement au Replicaset qui ne gère que le maintien de N Pods en vie.
+- Les labels permettent aux objets de retrouver leurs cibles car il n'y a aucune référence directe, seulement des paires clé/valeur sur les Pods et un sélecteur dans l'objet qui les cherche.
+- PVC est le meilleur, hostPath moins bon car ciblé au noeud, emptyDir à la durée de vie du Pod est le pire.
+- nodeName est le moins bon car il contourne le Scheduler, nodeSelector permet des sélecteurs simples et nodeAffinity est le meilleur car possédant une souplesse dans ses sélecteurs et ses capacités.
