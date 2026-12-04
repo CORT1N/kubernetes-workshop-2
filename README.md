@@ -125,3 +125,44 @@ J'ai changé la commande exécutée par l'initContainer par ça : `command: ["sh
 - Le Pod dont on a retiré le label n'est plus surveillé par le Replicaset donc il est vivant "seul", s'il est supprimé il ne sera pas remplacé.
 - On ne crée jamais de Replicaset directement car il ne sait faire que N pods en vie, il ne sait pas modifier leur comportement comme le fait un Deployment.
 
+# Partie 4
+
+## 4.1
+
+![](assets/4.1.png)
+
+### Questions
+
+- *maxSurge* représente le nombre maximum de Pods supplémentaires/temporaires à déployer durant une mise à jour par exemple, *maxUnavailable* représente le nombre maximum de Pods pouvant être indisponibles durant une mise à jour par exemple.
+- Ne pas définir de *limits* veut dire permettre à l'application d'allouer toutes les ressources du noeud sur lequel elle est déployée.
+
+## 4.2
+
+![](assets/4.2.png)
+
+### Questions
+
+- Il y a maintenant 2 Replicaset et l'ancien est conservé pour garder le template en mémoire, ce qui rend possible un `kubectl rollout undo`.
+- Le cycle représente : création d'un nouveau Pod, attente de son readinessProbe, suppression d'un des anciens, et ce cycle se répète autant de fois que de Pods nécessaires au Replicaset.
+
+## 4.3
+
+![](assets/4.3-1.png)
+
+1. Les pods qui étaient déjà présents sont restés en *Running* et le premier nouveau Pod visant à atteindre l'état voulu de la nouvelle révision est passé en *ErrImagePull*, ce qui veut dire que l'image n'existant pas il reste bloqué sans réussir à télécharger l'image demandée.
+2. L'application est toujours disponible grâce au `maxSurge: 1`, car comme ce nouveau Pod ne devient jamais *Ready*, `maxUnavailable: 0` lui interdit de supprimer le moindre ancien Pod.
+3. ![](assets/4.3-2.png)
+4. `kubectl rollout undo deployment/api`
+
+### Questions
+
+- `maxUnavailable: 0` lui interdit de supprimer le moindre ancien Pod.
+- *Recreate* aurait d'abord supprimé les 4 anciens pods, ce qui aurait rendu instantanément l'application indisponible. Cette option reste pertinente lorsque deux instances ne doivent absolument pas être démarrées en même temps comme une base de données accédant à un volume en *ReadWriteOnce* par exemple.
+
+## 4.4
+
+![](assets/4.4.png)
+
+Comme expliqué dans la partie précédente, il a supprimé tous les anciens pods avant de déployer les nouveaux à cause du *Recreate*.
+
+
