@@ -305,3 +305,15 @@ C'est l'API de dev qui répond en premier.
 
 - Le Pod que j'ai appelé *ghost* reste en Pending. Le Scheduler n'interviendra pas car *nodeName* est renseigné donc il considère que le Pod est déjà assigné.
 - Il court-circuite le Scheduler et empêche tous les fonctionnements automatiques associés donc c'est déconseillé.
+
+## 8.2
+
+![](assets/8.2.png)
+
+### Questions
+
+- Le pod *nvme* reste en pending et contient le détail dans son `describe` : ![](assets/8.2-1.png)
+- Une fois le label nécessaire disponible sur un deux noeuds, le Pod se crée tout seul sur le noeud correspondant : ![](assets/8.2-2.png)
+
+## 8.3
+

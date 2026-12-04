@@ -1,0 +1,29 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fast-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: fast-app }
+  template:
+    metadata:
+      labels: { app: fast-app }
+    spec:
+      nodeSelector:
+        disk: ssd
+      containers:
+        - name: nginx
+          image: nginx
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nvme-pod
+spec:
+  nodeSelector:
+    disk: nvme
+  containers:
+    - name: nginx
+      image: nginx
