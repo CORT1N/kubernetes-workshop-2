@@ -64,3 +64,21 @@ Après l'ajout d'un label, l'API nous montre que sa déclaration a été modifi�
 - L'approche impérative ordonne comme son nom l'indique au cluster sans lui donner de valeur de comparaison tandis que l'approche déclarative donne le même ordre en donnant le fichier comme état cible de la ressource voulue.
 - L'approche déclarative et recommandée en production car ces fichiers deviennent la source de vérité et valeur de référence, peut être versionnés et permettent le travail en équipe sur une infrastructure Kubernetes.
 - Comme dit ci-dessus, le versioning permet de travailler en équipe, mais surtout de retrouver très facilement un état antérieur en réappliquant un précédent commit.
+
+# Partie 2
+
+## 2.1
+
+![](assets/2.1-1.png)
+
+![](assets/2.1-2.png)
+
+### Questions
+
+- On voit le port 80 en écoute depuis *writer* alors que nginx tourne dans un autre container car dans un Pod, les containers partagent le même **namespace réseau**
+- Le Pod a une seule IP si l'on exclut localhost. Celle d'*eth0* appartient au Pod et est partagée par ses containers.
+- Si 2 containers du même Pod veulent écouter sur le même port, le plus "rapide" allouera le port mais le second entrera en erreur et le Pod finira par passer en **CrashLoopBackOff**.
+- On ne peut pas déployer 5 nginx avec 1 seul writer avec ce Pod, il y en aura forcément 5-5. Il n'existe aucun moyen de répliquer 1 container précis d'un Pod. Cela fonctionnerait quand même en donnant `replicas=5` mais ça multiplierait les *emptyDir* et les writer qui y écrivent, ce qui serait inutile. La "règle d'or" se traduit donc par : il faut absolument éviter de regrouper des containers dans un même Pod sauf s'ils sont fortement couplés.
+
+## 2.2
+
