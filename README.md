@@ -82,3 +82,19 @@ Après l'ajout d'un label, l'API nous montre que sa déclaration a été modifi�
 
 ## 2.2
 
+![](assets/2.2-1.png)
+
+![](assets/2.2-2.png)
+
+![](assets/2.2-3.png)
+
+J'ai changé la commande exécutée par l'initContainer par ça : `command: ["sh", "-c", "echo 'je plante'; exit 1"]`
+
+![](assets/2.2-4.png)
+
+### Questions
+
+- Sans erreur, le Pod se met en *Init:0/1* puis *PodInitializing* puis *Running* et avec erreur il passe après la première étape en *Init:Error* puis *Init:CrashLoopbackOff* puis il recommence un cycle.
+- Non, le container nginx n'a jamais démarré car il loop sur l'erreur de l'initContainer avant.
+- Charger des fichiers avant le démarrage ou arranger des droits d'écriture sur un répertoire peuvent être une utilité propre à l'initContainer.
+
