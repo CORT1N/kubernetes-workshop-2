@@ -98,3 +98,20 @@ J'ai changé la commande exécutée par l'initContainer par ça : `command: ["sh
 - Non, le container nginx n'a jamais démarré car il loop sur l'erreur de l'initContainer avant.
 - Charger des fichiers avant le démarrage ou arranger des droits d'écriture sur un répertoire peuvent être une utilité propre à l'initContainer.
 
+# Partie 3
+
+## 3.1
+
+![](assets/3.1-1.png)
+
+![](assets/3.1-2.png)
+
+![](assets/3.1-3.png)
+
+### Questions
+
+- Seule la première des 3 commandes filtrées par label est *equality-based* (=), les deux autre sont *set-based* (keywords).
+- Les labels servent à relier les objets Kubernetes entre eux, en modifier peut donc modifier le comportement des applications et du cluster. Une autre commande, nécessitant d'ailleurs un argument pour en écraser représente donc un garde-fou à mon avis.
+
+![](assets/3.1-4.png)
+
