@@ -23,7 +23,7 @@
 
 ## 0.2
 
-Pour créer le namespace, le manifest est [ns.yml](ns.yml) et la commande `kubectl apply -f ns.yml`.
+Pour créer le namespace, le manifest est [00-namespace.yml](00-namespace.yml) et la commande `kubectl apply -f ns.yml`.
 
 Pour en faire le namespace par défaut utilisé : `kubectl config set-context --current --namespace=tp2` et pour le vérifier : `kubectl config view --minify | grep namespace:`.
 
@@ -115,3 +115,4 @@ J'ai changé la commande exécutée par l'initContainer par ça : `command: ["sh
 
 ![](assets/3.1-4.png)
 
+## 3.2
