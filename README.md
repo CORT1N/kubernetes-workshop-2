@@ -39,11 +39,28 @@ Généralement et nativement, les outils qui génèrent les confis les places da
 
 ## 1.1
 
-Pour générer le manifest d'un Pod *nginx* sans écrire de YAML, je le lance via `kubectl run web --image=nginx:1.27` et le récupère en local via `kubectl get pod web -o yaml > 01-pod-web.yml`.
+Pour générer le manifest d'un Pod *nginx* sans écrire de YAML, je le lance via `kubectl run web --image=nginx:1.27 --dry-run=client -o yaml > 01-pod-web.yml`.
 
-![](assets/1.1-1.png)
+J'avais d'abord réellement déployé sans le **dry-run** et ensuite `kubectl get` le manifest, mais il contenait des metadatas provenant du cluster provoquant des erreurs dans la suite du TP, je suis donc passé sur une génération du YAML locale pour éviter ces champs inutiles et bloquants.
 
-On suit le même principe pour le déploiement *web-deploy* :
+On suit le même principe pour le déploiement *web-deploy* avec `kubectl create deployment web-deploy --image=nginx:1.27 --replicas=3 --dry-run -o yaml > 02-deployment-web.yml`.
 
-![](assets/1.1-2.png)
+## 1.2
 
+Impératif : on ordonne à Kubernetes de **créer** le Pod via `kubectl create -f 01-pod-web.yml` et il tombera en erreur à la seconde tentative car il n'a aucun point de comparaison.
+
+![](assets/1.2-1.png)
+
+Déclaratif : on ordonne à Kubernetes de **comparer** le fichier qu'on lui donne avec ce qui tourne sur le cluster via `kubectl apply -f 01-pod-web.yml` et de cette manière, il ne tombera pas en erreur car il aura un point de comparaison sur lequel se baser pour soit prévenir l'administrateur que rien n'est à changer soit faire les modifications nécessaires.
+
+![](assets/1.2-2.png)
+
+Après l'ajout d'un label, l'API nous montre que sa déclaration a été modifiée mais que le pod n'a pas redémarré (un label ne le nécessite pas) :
+
+![](assets/1.2-3.png)
+
+### Questions
+
+- L'approche impérative ordonne comme son nom l'indique au cluster sans lui donner de valeur de comparaison tandis que l'approche déclarative donne le même ordre en donnant le fichier comme état cible de la ressource voulue.
+- L'approche déclarative et recommandée en production car ces fichiers deviennent la source de vérité et valeur de référence, peut être versionnés et permettent le travail en équipe sur une infrastructure Kubernetes.
+- Comme dit ci-dessus, le versioning permet de travailler en équipe, mais surtout de retrouver très facilement un état antérieur en réappliquant un précédent commit.
